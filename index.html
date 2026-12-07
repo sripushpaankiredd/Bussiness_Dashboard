@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHAKTI Q2 Contest</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- FIRST / UPLOAD PAGE -->
+<section id="uploadPage" class="upload-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="upload-content">
+    <div class="trophy">🏆</div>
+    <div class="eyebrow">Q2 PERFORMANCE ARENA</div>
+    <p>• FUNDS INDIA <span>||   ASSETS CONTEST</span></p>
+    <h1>SHAKTI <span>Q2 CONTEST</span></h1>
+    <p class="hero-text">📊 Performance Dashboard.</p>
+
+    <label class="drop-zone" id="dropZone">
+      <input id="excelUpload" type="file" accept=".xlsx,.xls" hidden />
+      <div class="upload-icon">📊</div>
+      <div class="drop-title">UPLOAD YOUR EXCEL FILE</div>
+      <div class="drop-subtitle">Drag & drop your Shakti workbook here</div>
+      <div class="or">OR</div>
+      <span class="browse-btn">Choose Excel File</span>
+      <div class="supported">Supported: .XLSX / .XLS</div>
+    </label>
+
+    <div id="uploadStatus" class="upload-status"></div>
+    <div class="feature-row">
+      <div><b>⚡ LIVE</b><small>Performance view</small></div>
+      <div><b>🏅 RANKING</b><small>Top performers</small></div>
+      <div><b>📈 INSIGHTS</b><small>Target vs achievement</small></div>
+      <div><b>~ Designed by</b><small> Sri Pushpa</small></div>
+    </div>
+  </div>
+  
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardPage" class="dashboard-page hidden">
+<header class="header">
+  <div class="brand"><h1>🏆 SHAKTI Q2 CONTEST</h1><p>Assets Performance Dashboard</p></div>
+  <div class="header-right">
+    <span class="file-name" id="currentFile">No file</span>
+    <label class="mini-upload">📂 CHANGE EXCEL<input id="excelUploadDashboard" type="file" accept=".xlsx,.xls" hidden /></label>
+    <div class="badge">LIVE CONTEST VIEW</div>
+  </div>
+</header>
+<main>
+  <div class="filters">
+    <select id="locationFilter"><option value="ALL">All Locations</option></select>
+    <select id="metricFilter"><option value="business">Business Performance</option><option value="revenue">Revenue Performance</option></select>
+    <div class="tabs"><button class="tab active" data-mode="A">OPTION A</button><button class="tab" data-mode="B">OPTION B</button></div>
+  </div>
+  <section class="top-performer">
+    <div class="spotlight-head">
+      <div>
+        <div class="spotlight-eyebrow">🏆 TOP SM PERFORMER</div>
+        <div class="spotlight-name" id="topName">—</div>
+        <div class="spotlight-sub" id="topPct">SM performance</div>
+      </div>
+      <div class="spotlight-badge">TOP PERFORMANCE</div>
+    </div>
+    <div class="performer-kpis">
+      <div class="performer-card target-card"><div class="label">Total Target</div><div class="value accent" id="topTarget">0</div></div>
+      <div class="performer-card achievement-card"><div class="label">Total Achievement</div><div class="value good" id="topAch">0</div></div>
+      <div class="performer-card balance-card"><div class="label">Remaining Balance to Achieve</div><div class="value" id="topBalance">0</div></div>
+    </div>
+  </section>
+
+  <section class="checker-panel">
+    <div class="checker-head">
+      <div><div class="checker-title">👤 SM Performer Checker</div><div class="checker-sub">Select any SM to check their individual target, achievement and remaining balance.</div></div>
+      <select id="smFilter" class="sm-select"><option value="">Select an SM</option></select>
+    </div>
+    <div class="checker-cards">
+      <div class="checker-card target"><div class="label">Total Target</div><div class="value" id="smTarget">0</div></div>
+      <div class="checker-card achievement"><div class="label">Total Achievement</div><div class="value" id="smAch">0</div></div>
+      <div class="checker-card balance"><div class="label">Remaining Balance to Achieve</div><div class="value" id="smBalance">0</div></div>
+    </div>
+  </section>
+
+  <section class="hidden-tech-values" aria-hidden="true">
+    <span id="target">0</span><span id="ach">0</span><span id="pct">0%</span><span id="balance">0</span>
+  </section>
+  <section class="grid">
+    <div class="panel"><h2>📊 Location-wise Target vs Achievement</h2><div class="chartbox"><canvas id="locationChart"></canvas></div></div>
+    <div class="panel"><h2>🥇 Live Leaderboard</h2><div class="leader" id="leaderboard"></div></div>
+  </section>
+  <section class="split">
+    <div class="panel"><h2>⚡ Top 10 SM Performance</h2><div class="smallchart"><canvas id="performerChart"></canvas></div></div>
+    <div class="panel"><h2>🎯 Contest Progress</h2><div class="smallchart"><canvas id="progressChart"></canvas></div></div>
+  </section>
+  <div class="footer">SHAKTI Q2 CONTEST • Interactive dashboard generated from the uploaded workbook</div>
+</main>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
